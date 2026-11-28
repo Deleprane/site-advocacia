@@ -187,8 +187,7 @@ nav.main a[aria-current="page"]{color:var(--deep-ink);background:color-mix(in sr
 
 /* ---------- faixa de áreas ---------- */
 .ticker{background:var(--surface);color:var(--ink);overflow:hidden;border-bottom:1px solid var(--line);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.ticker-track{display:flex;gap:2.5rem;width:max-content;padding-block:1.1rem;animation:slide 45s linear infinite;font-family:var(--f-display);font-style:italic;font-size:1.15rem}
-.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track{display:flex;gap:2.5rem;width:max-content;padding-block:1.1rem;will-change:transform;font-family:var(--f-display);font-style:italic;font-size:1.15rem}
 .ticker-track span{display:flex;align-items:center;gap:2.5rem;white-space:nowrap}
 .ticker-track span::after{content:"";width:7px;height:7px;border-radius:2px;transform:rotate(45deg);background:linear-gradient(135deg,var(--brass),var(--brass-2))}
 @keyframes slide{to{transform:translateX(-50%)}}
@@ -903,6 +902,14 @@ footer .wrap{padding-block:3.5rem 2rem}
     document.getElementById('c-det').textContent=n+' dias úteis correspondem a '+cal+' dias corridos a partir da intimação.';
   }
   cd.addEventListener('input',calc); cn.addEventListener('change',calc); calc();
+
+  // faixa de áreas andando da esquerda para a direita, em loop contínuo (pausa com o mouse em cima)
+  var track=document.querySelector('.ticker-track');
+  if(track&&track.animate){
+    var tk=track.animate([{transform:'translateX(-50%)'},{transform:'translateX(0)'}],{duration:45000,iterations:Infinity,easing:'linear'});
+    track.parentNode.addEventListener('mouseenter',function(){tk.pause()});
+    track.parentNode.addEventListener('mouseleave',function(){tk.play()});
+  }
 
   var hasIO=typeof IntersectionObserver==='function';
 
