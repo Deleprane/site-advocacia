@@ -130,6 +130,20 @@ nav.main .btn{margin-left:.6rem;padding:.7em 1.2em}
 .fact:hover{transform:translateY(-4px);background:color-mix(in srgb,var(--deep-ink) 10%,transparent)}
 .fact b{display:block;font-family:var(--f-display);font-weight:400;font-size:2.2rem;line-height:1;font-variant-numeric:tabular-nums}
 .fact span{font-size:.85rem;color:var(--deep-muted)}
+.review{display:inline-flex;align-items:center;gap:.9rem;margin-top:1.25rem;padding:.8rem 1.1rem .8rem .8rem;border-radius:var(--r-md);background:var(--surface);color:var(--ink);text-decoration:none;box-shadow:0 16px 36px -18px rgba(0,0,0,.55);transition:transform .35s var(--ease),box-shadow .35s;max-width:100%}
+.review:hover{transform:translateY(-3px);box-shadow:0 22px 40px -18px rgba(0,0,0,.6)}
+.review-ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--brass-soft);flex:none}
+.review-ico svg{width:22px;height:22px;fill:#f5b301}
+.review-body{display:flex;flex-direction:column;gap:.1rem;min-width:0}
+.review-top{display:flex;align-items:center;gap:.6rem}
+.review-top b{font-family:var(--f-display);font-weight:500;font-size:1.6rem;line-height:1;font-variant-numeric:tabular-nums}
+.stars{position:relative;display:inline-block;font-size:1.05rem;letter-spacing:.12em;line-height:1;color:var(--line)}
+.stars::before{content:"★★★★★"}
+.stars::after{content:"★★★★★";position:absolute;left:0;top:0;width:98%;overflow:hidden;white-space:nowrap;color:#f5b301;animation:fill 1.6s var(--ease) 1s both}
+@keyframes fill{from{width:0}}
+.review-sub{font-size:.82rem;color:var(--muted)}
+.review-sub strong{color:var(--ink);font-weight:600}
+.review-tag{align-self:flex-start;font-size:.66rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.15rem .5rem}
 .intake{position:relative;background:var(--surface);color:var(--ink);padding:2rem;border-radius:var(--r-lg);box-shadow:0 40px 80px -30px rgba(0,0,0,.6);animation:rise 1s var(--ease) .35s both}
 .intake::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(160deg,var(--brass-2),transparent 45%,transparent 70%,var(--brass));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 .intake .tag{display:inline-block;font-size:.75rem;font-weight:600;color:var(--brass);background:var(--brass-soft);padding:.3rem .7rem;border-radius:999px}
@@ -405,6 +419,14 @@ footer .wrap{padding-block:3.5rem 2rem}
           <div class="fact"><b data-count="14">14</b><span>advogados</span></div>
           <div class="fact"><b data-count="6">6</b><span>áreas especializadas</span></div>
         </div>
+        <a class="review in" href="#contato" style="animation-delay:.85s" aria-label="Nota 4,9 de 5 em 186 avaliações no Google (exemplo ilustrativo)">
+          <span class="review-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 2.9 1.1-6.3L2.9 9.4l6.3-.9z"/></svg></span>
+          <span class="review-body">
+            <span class="review-top"><b data-count="4.9" data-dec="1" data-wait="900">4,9</b><span class="stars" aria-hidden="true"></span></span>
+            <span class="review-sub"><span data-count="186" data-wait="900">186</span> avaliações no <strong>Google</strong></span>
+          </span>
+          <span class="review-tag">Exemplo</span>
+        </a>
       </div>
 
       <form class="intake" id="intakeForm" novalidate>
@@ -798,14 +820,19 @@ footer .wrap{padding-block:3.5rem 2rem}
     var el=e.target;
     if(el.id==='plate') el.classList.add('draw');
     else if(el.id==='steps') el.classList.add('anim');
-    else if(el.dataset.count){
-      var to=+el.dataset.count,t0=performance.now(),nf=new Intl.NumberFormat('pt-BR');
-      (function tick(t){var k=Math.min(1,(t-t0)/1500),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=nf.format(v);if(k<1)requestAnimationFrame(tick)})(t0);
-    }
+    else if(el.dataset.count) countUp(el);
   })},{threshold:.4});
   [document.getElementById('plate'),document.getElementById('steps')].concat([].slice.call(document.querySelectorAll('[data-count]'))).forEach(function(el){
     if(el.getBoundingClientRect().top>innerHeight) once.observe(el);
+    else if(el.dataset.count) setTimeout(function(){countUp(el)},+(el.dataset.wait||700));
   });
+
+  // contagem crescente; aceita decimais com data-dec
+  function countUp(el){
+    var to=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),t0=performance.now();
+    var nf=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+    (function tick(t){var k=Math.min(1,(t-t0)/1600),v=to*(1-Math.pow(1-k,3));el.textContent=nf.format(dec?v:Math.round(v));if(k<1)requestAnimationFrame(tick)})(t0);
+  }
 })();
 </script>
 
