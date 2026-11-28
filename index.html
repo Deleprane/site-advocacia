@@ -162,6 +162,25 @@ nav.main .btn{margin-left:.6rem;padding:.7em 1.2em}
 @keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
 @media (max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:2.5rem;padding-block:3rem 4.5rem}.scroll-cue{display:none}}
 
+/* ---------- topo das páginas internas ---------- */
+[id]{scroll-margin-top:84px}
+nav.main a[aria-current="page"]{color:var(--deep-ink);background:color-mix(in srgb,var(--deep-ink) 12%,transparent)}
+.page-hero{position:relative;overflow:hidden;color:var(--deep-ink);padding-block:4.5rem 4rem;background:
+  radial-gradient(800px 420px at 90% 0%,color-mix(in srgb,var(--brass) 24%,transparent),transparent 60%),
+  linear-gradient(160deg,var(--deep) 0%,var(--deep-2) 100%)}
+.page-hero .wrap{position:relative;z-index:1}
+.crumb{display:flex;flex-wrap:wrap;gap:.5rem;font-size:.85rem;color:var(--deep-muted)}
+.crumb a{color:var(--deep-ink);text-decoration:none}
+.crumb a:hover{color:var(--brass-2)}
+.page-hero .eyebrow{margin-top:1.6rem}
+.page-hero h1{font-size:clamp(2.3rem,5vw,4rem);font-weight:400;margin-top:.9rem;max-width:20ch}
+.page-hero .sub{color:var(--deep-muted);margin-top:1rem;max-width:56ch;font-size:1.1rem}
+.page-hero.go .crumb{animation:rise .7s var(--ease) both}
+.page-hero.go .eyebrow{animation:rise .7s var(--ease) .08s both}
+.page-hero.go h1{animation:rise .8s var(--ease) .16s both}
+.page-hero.go .sub{animation:rise .8s var(--ease) .26s both}
+@media (max-width:800px){.page-hero{padding-block:3rem 2.75rem}}
+
 /* ---------- faixa de áreas ---------- */
 .ticker{background:var(--surface);color:var(--ink);overflow:hidden;border-bottom:1px solid var(--line);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .ticker-track{display:flex;gap:2.5rem;width:max-content;padding-block:1.1rem;animation:slide 45s linear infinite;font-family:var(--f-display);font-style:italic;font-size:1.15rem}
@@ -388,6 +407,7 @@ footer .wrap{padding-block:3.5rem 2rem}
       <svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 1h18M1 7h18M1 13h18"/></svg>
     </button>
     <nav class="main" id="mainNav">
+      <a href="#inicio">Início</a>
       <a href="#areas">Áreas</a>
       <a href="#escritorio">O escritório</a>
       <a href="#equipe">Equipe</a>
@@ -399,8 +419,19 @@ footer .wrap{padding-block:3.5rem 2rem}
   <div class="progress" id="progress"></div>
 </header>
 
-<main id="inicio">
-  <section class="hero" id="consulta" style="padding:0">
+<main id="conteudo">
+  <section class="page-hero" id="pageHero" hidden>
+    <div class="orb a" aria-hidden="true"></div>
+    <div class="grid-lines" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="crumb"><a href="#inicio">Início</a><span aria-hidden="true">/</span><span id="ph-crumb"></span></p>
+      <p class="eyebrow" id="ph-eyebrow"></p>
+      <h1 id="ph-title"></h1>
+      <p class="sub" id="ph-sub"></p>
+    </div>
+  </section>
+
+  <section class="hero" id="consulta" data-views="inicio" style="padding:0">
     <div class="orb a" aria-hidden="true"></div>
     <div class="orb b" aria-hidden="true"></div>
     <div class="grid-lines" aria-hidden="true"></div>
@@ -451,17 +482,17 @@ footer .wrap{padding-block:3.5rem 2rem}
         </div>
       </form>
     </div>
-    <a class="scroll-cue" href="#areas" aria-label="Rolar para as áreas de atuação"></a>
+    <a class="scroll-cue" href="#processo" aria-label="Rolar para como trabalhamos"></a>
   </section>
 
-  <div class="ticker" aria-hidden="true">
+  <div class="ticker" data-views="inicio" aria-hidden="true">
     <div class="ticker-track">
       <span>Contratos empresariais</span><span>Societário e M&amp;A</span><span>Recuperação de crédito</span><span>Planejamento sucessório</span><span>Contencioso cível</span><span>Compliance trabalhista</span><span>Defesa tributária</span><span>Adequação à LGPD</span>
       <span>Contratos empresariais</span><span>Societário e M&amp;A</span><span>Recuperação de crédito</span><span>Planejamento sucessório</span><span>Contencioso cível</span><span>Compliance trabalhista</span><span>Defesa tributária</span><span>Adequação à LGPD</span>
     </div>
   </div>
 
-  <section id="areas">
+  <section id="sec-areas" data-views="areas">
     <div class="wrap">
       <div class="sec-head reveal">
         <div><p class="eyebrow">Áreas de atuação</p><h2>Especialistas em cada frente do seu caso</h2></div>
@@ -524,7 +555,7 @@ footer .wrap{padding-block:3.5rem 2rem}
     </div>
   </section>
 
-  <section class="firm" id="escritorio">
+  <section class="firm" id="sec-escritorio" data-views="escritorio">
     <div class="wrap firm-grid">
       <div class="plate reveal" id="plate">
         <p class="since">Fundado em 2004 · Av. Paulista</p>
@@ -555,7 +586,7 @@ footer .wrap{padding-block:3.5rem 2rem}
     </div>
   </section>
 
-  <section id="processo">
+  <section id="processo" data-views="inicio escritorio">
     <div class="wrap">
       <div class="sec-head reveal">
         <div><p class="eyebrow">Como trabalhamos</p><h2>Do primeiro contato à solução</h2></div>
@@ -571,7 +602,7 @@ footer .wrap{padding-block:3.5rem 2rem}
     </div>
   </section>
 
-  <section id="equipe" style="padding-top:0">
+  <section id="sec-equipe" data-views="equipe">
     <div class="wrap">
       <div class="sec-head reveal">
         <div><p class="eyebrow">Sócios</p><h2>Quem conduz o seu caso</h2></div>
@@ -586,7 +617,7 @@ footer .wrap{padding-block:3.5rem 2rem}
     </div>
   </section>
 
-  <section class="band" id="numeros">
+  <section class="band" id="numeros" data-views="inicio escritorio">
     <div class="wrap">
       <div class="sec-head reveal">
         <div><p class="eyebrow">Em números</p><h2>Duas décadas de atuação contínua</h2></div>
@@ -628,7 +659,7 @@ footer .wrap{padding-block:3.5rem 2rem}
     </div>
   </section>
 
-  <section id="artigos">
+  <section id="sec-artigos" data-views="artigos">
     <div class="wrap">
       <div class="sec-head reveal">
         <div><p class="eyebrow">Artigos</p><h2>Análises do escritório</h2></div>
@@ -651,24 +682,7 @@ footer .wrap{padding-block:3.5rem 2rem}
     </div>
   </section>
 
-  <section id="faq" style="padding-top:0">
-    <div class="wrap faq-grid">
-      <div class="sec-head reveal">
-        <p class="eyebrow">Dúvidas frequentes</p>
-        <h2 style="margin-top:.9rem">Antes da primeira reunião</h2>
-        <p>Se a sua dúvida não estiver aqui, envie uma mensagem pelo formulário de contato.</p>
-      </div>
-      <div class="faq-list reveal" style="--d:.1s">
-        <details open><summary>Como são cobrados os honorários?</summary><p>Trabalhamos com honorários fixos, mensais (partido) ou por êxito, conforme o tipo de caso. A proposta é enviada por escrito após o diagnóstico, respeitando a tabela da OAB/SP.</p></details>
-        <details><summary>A primeira consulta é presencial?</summary><p>Pode ser presencial no escritório ou por videoconferência. Os documentos podem ser enviados antes por meio de um link seguro.</p></details>
-        <details><summary>Vocês atendem fora de São Paulo?</summary><p>Sim. Com processo eletrônico, atuamos em todo o país e contamos com correspondentes nas principais capitais para audiências presenciais.</p></details>
-        <details><summary>Quanto tempo leva um processo?</summary><p>Depende da matéria, do tribunal e da fase. No diagnóstico apresentamos uma estimativa realista e as alternativas de acordo que podem encurtar o caminho.</p></details>
-        <details><summary>Que documentos devo levar?</summary><p>Contratos, notificações, comprovantes de pagamento, trocas de e-mail e qualquer decisão já proferida. Na dúvida, traga tudo: separamos o que importa.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta">
+  <section class="cta" data-views="inicio areas escritorio equipe artigos">
     <div class="wrap">
       <div class="cta-box reveal">
         <div>
@@ -681,7 +695,7 @@ footer .wrap{padding-block:3.5rem 2rem}
     </div>
   </section>
 
-  <section class="contact" id="contato">
+  <section class="contact" id="sec-contato" data-views="contato">
     <div class="wrap contact-grid">
       <div class="reveal">
         <p class="eyebrow">Contato</p>
@@ -709,6 +723,23 @@ footer .wrap{padding-block:3.5rem 2rem}
         <p class="note" id="contactErr" hidden style="color:var(--brass)"></p>
         <div class="sent" id="contactOk" hidden role="status"><span>Mensagem registrada. Esta é uma página de demonstração, então nada foi enviado de fato.</span></div>
       </form>
+    </div>
+  </section>
+
+  <section id="faq" data-views="inicio contato">
+    <div class="wrap faq-grid">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Dúvidas frequentes</p>
+        <h2 style="margin-top:.9rem">Antes da primeira reunião</h2>
+        <p>Se a sua dúvida não estiver aqui, envie uma mensagem pelo formulário de contato.</p>
+      </div>
+      <div class="faq-list reveal" style="--d:.1s">
+        <details open><summary>Como são cobrados os honorários?</summary><p>Trabalhamos com honorários fixos, mensais (partido) ou por êxito, conforme o tipo de caso. A proposta é enviada por escrito após o diagnóstico, respeitando a tabela da OAB/SP.</p></details>
+        <details><summary>A primeira consulta é presencial?</summary><p>Pode ser presencial no escritório ou por videoconferência. Os documentos podem ser enviados antes por meio de um link seguro.</p></details>
+        <details><summary>Vocês atendem fora de São Paulo?</summary><p>Sim. Com processo eletrônico, atuamos em todo o país e contamos com correspondentes nas principais capitais para audiências presenciais.</p></details>
+        <details><summary>Quanto tempo leva um processo?</summary><p>Depende da matéria, do tribunal e da fase. No diagnóstico apresentamos uma estimativa realista e as alternativas de acordo que podem encurtar o caminho.</p></details>
+        <details><summary>Que documentos devo levar?</summary><p>Contratos, notificações, comprovantes de pagamento, trocas de e-mail e qualquer decisão já proferida. Na dúvida, traga tudo: separamos o que importa.</p></details>
+      </div>
     </div>
   </section>
 </main>
@@ -806,33 +837,80 @@ footer .wrap{padding-block:3.5rem 2rem}
   }
   cd.addEventListener('input',calc); cn.addEventListener('change',calc); calc();
 
-  if(reduce || !('IntersectionObserver' in window)) return;
+  var hasIO=typeof IntersectionObserver==='function';
 
-  // revelação suave (só para o que está abaixo da dobra; o resto já aparece)
-  var els=[].slice.call(document.querySelectorAll('.reveal')).filter(function(el){return el.getBoundingClientRect().top>innerHeight});
-  els.forEach(function(el){el.classList.add('pre')});
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-  els.forEach(function(el){io.observe(el)});
-
-  // animações disparadas uma vez ao entrar na tela
-  var once=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(!e.isIntersecting) return; once.unobserve(e.target);
-    var el=e.target;
-    if(el.id==='plate') el.classList.add('draw');
-    else if(el.id==='steps') el.classList.add('anim');
-    else if(el.dataset.count) countUp(el);
-  })},{threshold:.4});
-  [document.getElementById('plate'),document.getElementById('steps')].concat([].slice.call(document.querySelectorAll('[data-count]'))).forEach(function(el){
-    if(el.getBoundingClientRect().top>innerHeight) once.observe(el);
-    else if(el.dataset.count) setTimeout(function(){countUp(el)},+(el.dataset.wait||700));
-  });
-
-  // contagem crescente; aceita decimais com data-dec
+  // contagem crescente; aceita decimais com data-dec. Roda sempre que o número entra na tela.
   function countUp(el){
-    var to=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),t0=performance.now();
+    var to=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),run=(el._run||0)+1;el._run=run;
     var nf=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:dec,maximumFractionDigits:dec});
-    (function tick(t){var k=Math.min(1,(t-t0)/1600),v=to*(1-Math.pow(1-k,3));el.textContent=nf.format(dec?v:Math.round(v));if(k<1)requestAnimationFrame(tick)})(t0);
+    el.textContent=nf.format(0);
+    setTimeout(function(){
+      var t0=performance.now();
+      (function tick(t){if(el._run!==run)return;var k=Math.min(1,Math.max(0,(t-t0)/1600)),v=to*(1-Math.pow(1-k,3));el.textContent=nf.format(dec?v:Math.round(v));if(k<1)requestAnimationFrame(tick)})(t0);
+    },+(el.dataset.wait||250));
   }
+  var countIO=hasIO&&new IntersectionObserver(function(es){es.forEach(function(e){
+    var el=e.target;
+    if(e.isIntersecting){if(!el._on){el._on=true;countUp(el)}}
+    else el._on=false;
+  })},{threshold:.5});
+  if(countIO) document.querySelectorAll('[data-count]').forEach(function(el){countIO.observe(el)});
+
+  // revelação suave e animações de seção, rearmadas a cada troca de tela
+  var revealIO=hasIO&&!reduce&&new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');revealIO.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
+  var animIO=hasIO&&!reduce&&new IntersectionObserver(function(es){es.forEach(function(e){
+    var c=e.target.id==='plate'?'draw':'anim';
+    e.target.classList.toggle(c,e.isIntersecting);
+  })},{threshold:.3});
+  if(animIO){animIO.observe(document.getElementById('plate'));animIO.observe(document.getElementById('steps'))}
+  function armMotion(){
+    if(!revealIO) return;
+    document.querySelectorAll('[data-views]:not([hidden]) .reveal').forEach(function(el){el.classList.add('pre');revealIO.observe(el)});
+  }
+
+  // telas separadas por aba (navegação pelo endereço #)
+  var views=['inicio','areas','escritorio','equipe','artigos','contato'];
+  var meta={
+    areas:['Áreas de atuação','Atuação especializada para empresas e famílias','Seis frentes com equipes dedicadas, do contrato empresarial ao planejamento sucessório.'],
+    escritorio:['O escritório','Duas décadas de advocacia de proximidade','Conheça a história, os valores e a forma de trabalho da Arantes Velloso.'],
+    equipe:['Equipe','Os sócios por trás de cada caso','Advogados com atuação diária nos processos, apoiados por associados e paralegais.'],
+    artigos:['Artigos','Análises e atualizações jurídicas','Textos curtos sobre mudanças na lei e decisões que afetam empresas e famílias.'],
+    contato:['Contato','Fale com o escritório','Escolha o canal que preferir. Respondemos em até um dia útil.']
+  };
+  var secs=[].slice.call(document.querySelectorAll('[data-views]')), ph=document.getElementById('pageHero'), cur=null;
+  function show(v){
+    secs.forEach(function(s){s.hidden=s.dataset.views.split(' ').indexOf(v)<0});
+    ph.hidden=v==='inicio';
+    if(v!=='inicio'){
+      var m=meta[v];
+      document.getElementById('ph-crumb').textContent=m[0];
+      document.getElementById('ph-eyebrow').textContent=m[0];
+      document.getElementById('ph-title').textContent=m[1];
+      document.getElementById('ph-sub').textContent=m[2];
+      ph.classList.remove('go');void ph.offsetWidth;ph.classList.add('go');
+    }
+    document.querySelectorAll('nav.main a:not(.btn)').forEach(function(a){
+      if(a.getAttribute('href')==='#'+v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+    document.title=(v==='inicio'?'':meta[v][0]+' · ')+'Arantes Velloso Advocacia';
+    cur=v; armMotion();
+  }
+  function route(){
+    var h=decodeURIComponent(location.hash.slice(1))||'inicio';
+    if(views.indexOf(h)>=0){if(h!==cur)show(h);scrollTo(0,0);return}
+    var el=document.getElementById(h);
+    if(!el){if(!cur)show('inicio');return}
+    var host=el.closest('[data-views]'), vs=host?host.dataset.views.split(' '):['inicio'];
+    var v=vs.indexOf(cur)>=0?cur:vs[0];
+    if(v!==cur) show(v);
+    requestAnimationFrame(function(){el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+  }
+  addEventListener('hashchange',route);
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');
+    if(a&&a.getAttribute('href')===location.hash){e.preventDefault();route()}
+  });
+  route();
 })();
 </script>
 
